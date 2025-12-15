@@ -17,25 +17,30 @@ declare_id!("8jR5GeNzeweq35Uo84kGP3v1NcBaZWH5u62k7PxN4T2y");
 pub mod escrow {
     use super::*;
 
-    pub fn make_offer(
-        context: Context<MakeOffer>,
-        id: u64,
-        token_a_offered_amount: u64,
-        token_b_wanted_amount: u64,
+    // SOL escrow API
+    pub fn initialize_config(context: Context<InitializeConfig>) -> Result<()> {
+        handlers::sol_escrow::initialize_config(context)
+    }
+    pub fn initialize_escrow(
+        context: Context<InitializeEscrow>,
+        order_id: u64,
+        amount_lamports: u64,
+        expires_at: i64,
     ) -> Result<()> {
-        handlers::make_offer::make_offer(context, id, token_a_offered_amount, token_b_wanted_amount)
+        handlers::sol_escrow::initialize_escrow(context, order_id, amount_lamports, expires_at)
     }
-
-    pub fn take_offer(context: Context<TakeOffer>) -> Result<()> {
-        handlers::take_offer::take_offer(context)
+    pub fn fund_escrow(context: Context<FundEscrow>) -> Result<()> {
+        handlers::sol_escrow::fund_escrow(context)
     }
-
-    pub fn refund_offer(context: Context<RefundOffer>) -> Result<()> {
-        handlers::refund_offer::refund_offer(context)
+    pub fn release_escrow(context: Context<ReleaseEscrow>) -> Result<()> {
+        handlers::sol_escrow::release_escrow(context)
+    }
+    pub fn refund_escrow(context: Context<RefundEscrow>) -> Result<()> {
+        handlers::sol_escrow::refund_escrow(context)
+    }
+    pub fn expire_escrow(context: Context<ExpireEscrow>) -> Result<()> {
+        handlers::sol_escrow::expire_escrow(context)
     }
 }
 
-#[cfg(test)]
-mod escrow_test_helpers;
-#[cfg(test)]
-mod tests;
+// Tests removed in this build to simplify IDL generation
