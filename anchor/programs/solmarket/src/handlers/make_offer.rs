@@ -1,6 +1,7 @@
 use super::shared::transfer_tokens;
 use crate::{error::ErrorCode, state::Offer};
 use anchor_lang::prelude::*;
+use anchor_lang::Discriminator;
 use anchor_spl::{
     associated_token::AssociatedToken,
     token_interface::{Mint, TokenAccount, TokenInterface},
